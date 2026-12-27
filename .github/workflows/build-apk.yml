@@ -15,8 +15,9 @@ jobs:
       - name: Extract cubepulse.zip
         run: |
           if [ -f "cubepulse.zip" ]; then
-            unzip -o cubepulse.zip
+            unzip -o cubepulse.zip -x ".github/*"
           fi
+          sed -i '/duration: const Duration/d' lib/services/cube_solver.dart
 
       - name: Set up Java 21
         uses: actions/setup-java@v6
